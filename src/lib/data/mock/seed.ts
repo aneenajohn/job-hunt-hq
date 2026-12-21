@@ -3,9 +3,40 @@ import type { AppState } from "@/lib/domain/types";
 // Sample data so the screens have something to show. Companies and people are fictional.
 const T = "2026-12-01T10:00:00.000Z";
 
+const NORTHWIND_JD = `Senior Frontend Engineer
+
+What you'll do
+- Own customer-facing features in React.js and TypeScript
+- Improve web performance and accessibility across the product
+- Mentor junior engineers and review code
+
+Requirements
+- 5+ years building web apps with JavaScript and React.js
+- Strong TypeScript
+- Experience with GraphQL APIs
+- Unit testing with Jest or React Testing Library
+- CI/CD pipelines
+
+Nice to have
+- Next.js
+- Kubernetes
+- Design systems in Storybook
+
+About us
+Northwind Labs builds logistics software for small businesses across India.`;
+
 export const seedState: AppState = {
   jobs: [
-    { id: "job-1", company: "Northwind Labs", title: "Senior Frontend Engineer", location: "Bengaluru", stage: "saved", createdAt: T, updatedAt: T },
+    {
+      id: "job-1",
+      company: "Northwind Labs",
+      title: "Senior Frontend Engineer",
+      location: "Bengaluru",
+      stage: "saved",
+      description: NORTHWIND_JD,
+      createdAt: T,
+      updatedAt: T,
+    },
     { id: "job-2", company: "Bluefin Pay", title: "Software Engineer II (React)", location: "Remote, India", stage: "applied", appliedAt: T, createdAt: T, updatedAt: T },
     { id: "job-3", company: "Kestrel Cloud", title: "Full Stack Developer", location: "Hyderabad", stage: "screening", appliedAt: T, createdAt: T, updatedAt: T },
     { id: "job-4", company: "Lumen Health", title: "UI Engineer", location: "Pune", stage: "interviewing", appliedAt: T, createdAt: T, updatedAt: T },

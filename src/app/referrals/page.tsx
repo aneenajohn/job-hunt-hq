@@ -1,10 +1,14 @@
 "use client";
 
+import { ReferralPacket } from "@/components/cv/referral-packet";
+import { latestVersionFor } from "@/lib/cv/versions";
+import { useCv } from "@/lib/data/cv-provider";
 import { useData } from "@/lib/data/data-provider";
 import { REFERRAL_STAGES, REFERRAL_STAGE_LABELS, type ReferralStage } from "@/lib/domain/types";
 
 export default function ReferralsPage() {
   const { state, actions } = useData();
+  const { cv } = useCv();
   if (!state) return <p className="text-zinc-500">Loading…</p>;
 
   const jobById = new Map(state.jobs.map((j) => [j.id, j]));
@@ -26,6 +30,7 @@ export default function ReferralsPage() {
                 {referrals.map((r) => {
                   const job = jobById.get(r.jobId);
                   const contact = contactById.get(r.contactId);
+                  const cvVersion = cv ? latestVersionFor(cv.versions, r.jobId) : undefined;
                   return (
                     <li key={r.id} className="space-y-2 rounded-md border border-zinc-200 bg-white p-3">
                       <div>
@@ -34,6 +39,7 @@ export default function ReferralsPage() {
                           {job ? `${job.title} · ${job.company}` : "Job removed"}
                         </div>
                       </div>
+                      {cvVersion && <ReferralPacket version={cvVersion} />}
                       <select
                         aria-label={`Referral stage for ${contact?.name ?? "contact"}`}
                         value={r.stage}

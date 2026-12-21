@@ -9,9 +9,12 @@ export type NewJob = Pick<Job, "company" | "title"> &
 
 export type NewContact = Omit<Contact, "id">;
 
+export type JobPatch = Partial<Pick<Job, "company" | "title" | "location" | "url" | "description" | "notes">>;
+
 export interface DataSource {
   load(): Promise<AppState>;
   addJob(input: NewJob): Promise<AppState>;
+  updateJob(jobId: string, patch: JobPatch): Promise<AppState>;
   setJobStage(jobId: string, stage: JobStage): Promise<AppState>;
   addContact(input: NewContact): Promise<AppState>;
   addReferral(jobId: string, contactId: string): Promise<AppState>;
