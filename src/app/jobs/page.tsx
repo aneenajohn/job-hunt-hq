@@ -1,13 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ReferralBadge } from "@/components/referral-badge";
+import { latestVersionFor } from "@/lib/cv/versions";
+import { useCv } from "@/lib/data/cv-provider";
 import { useData } from "@/lib/data/data-provider";
 import { latestReferralStage } from "@/lib/domain/rules";
 import { JOB_STAGES, JOB_STAGE_LABELS, type JobStage } from "@/lib/domain/types";
 
 export default function JobsPage() {
   const { state, actions } = useData();
+  const { cv } = useCv();
   const [company, setCompany] = useState("");
   const [title, setTitle] = useState("");
 
@@ -53,6 +57,7 @@ export default function JobsPage() {
               <ul className="space-y-2">
                 {jobs.map((job) => {
                   const referral = latestReferralStage(state.referrals, job.id);
+                  const cvVersion = cv ? latestVersionFor(cv.versions, job.id) : undefined;
                   return (
                     <li key={job.id} className="space-y-2 rounded-md border border-zinc-200 bg-white p-3">
                       <div>
@@ -62,7 +67,17 @@ export default function JobsPage() {
                           {job.location ? ` · ${job.location}` : ""}
                         </div>
                       </div>
-                      {referral && <ReferralBadge stage={referral} />}
+                      <div className="flex flex-wrap gap-1">
+                        {referral && <ReferralBadge stage={referral} />}
+                        {cvVersion && (
+                          <Link
+                            href="/cv/versions"
+                            className="inline-flex rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-800 hover:underline"
+                          >
+                            CV v{cvVersion.version}
+                          </Link>
+                        )}
+                      </div>
                       <select
                         aria-label={`Stage for ${job.title} at ${job.company}`}
                         value={job.stage}

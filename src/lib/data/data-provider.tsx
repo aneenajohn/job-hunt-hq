@@ -39,6 +39,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const actions = useMemo(
     () => ({
       addJob: run(source.addJob),
+      updateJob: run(source.updateJob),
       setJobStage: run(source.setJobStage),
       addContact: run(source.addContact),
       addReferral: run(source.addReferral),

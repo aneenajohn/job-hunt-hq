@@ -43,6 +43,15 @@ export function createLocalStorageSource(): DataSource {
       });
     },
 
+    async updateJob(jobId, patch) {
+      const s = read();
+      if (!s.jobs.some((j) => j.id === jobId)) throw new Error(`Job not found: ${jobId}`);
+      return write({
+        ...s,
+        jobs: s.jobs.map((j) => (j.id === jobId ? { ...j, ...patch, updatedAt: now() } : j)),
+      });
+    },
+
     async setJobStage(jobId, stage) {
       return write(setJobStage(read(), jobId, stage, now(), newId));
     },

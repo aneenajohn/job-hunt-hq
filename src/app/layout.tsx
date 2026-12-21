@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/nav";
+import { CvProvider } from "@/lib/data/cv-provider";
 import { DataProvider } from "@/lib/data/data-provider";
 import "./globals.css";
 
@@ -16,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Job Hunt HQ",
-  description: "Track applications, referrals and interview prep for software and IT roles.",
+  description: "Track applications and referrals, and tailor your CV for software and IT roles.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -27,8 +28,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900">
         <DataProvider>
-          <Nav />
-          <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8">{children}</main>
+          <CvProvider>
+            <Nav />
+            <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8 print:p-0">{children}</main>
+          </CvProvider>
         </DataProvider>
       </body>
     </html>
