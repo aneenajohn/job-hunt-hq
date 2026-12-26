@@ -1,0 +1,29 @@
+<!-- @dsCard height=300 -->
+<div style="position:relative;width:960px;height:300px;background:var(--bg-page);overflow:hidden;font-family:var(--font-sans)">
+<style>
+  .cv-navy{fill:var(--navy-900)} .cv-blue{fill:var(--blue-600)} .cv-tint{fill:var(--blue-100)} .cv-teal{fill:var(--teal-fg)} .cv-surface{fill:var(--bg-surface)} .cv-col{fill:var(--bg-subtle)}
+  .cv-tile{rx:10px} .cv-col-r{rx:14px}
+  .cv-name{position:absolute;left:40px;bottom:64px;margin:0;font-size:96px;line-height:.92;font-weight:600;letter-spacing:-0.035em;color:var(--text-primary)}
+  .cv-tag{position:absolute;left:44px;bottom:36px;margin:0;font-size:14px;line-height:20px;color:var(--text-muted);max-width:440px}
+</style>
+<svg width="960" height="300" viewBox="0 0 960 300" style="position:absolute;inset:0">
+  <!-- blocks: navy-900 tall slab 160×300 bleeding top/bottom; blue-600 column 104×208; blue-100 column 104×248; teal-fg tile 104×48 (all radius-lg/radius-xl)
+       arrangement: a kanban board read right-to-left — four columns of unequal height on bg-subtle, a tall navy slab at the right edge
+       pattern row: geometric, modular, dense UI -> tiles cut by radius tokens, stacked like kanban cards; chosen because CareerOS's core object is the pipeline board
+       steps/radii: column pitch 120 (space-4 gap + 104), tile height 48 (space-12), gaps 8 (space-2) and 16 (space-4); radius-lg 10 tiles, radius-xl 14 columns -->
+  <rect class="cv-col cv-col-r" x="496" y="24" width="104" height="252"/>
+  <rect class="cv-surface cv-tile" x="504" y="32" width="88" height="48"/>
+  <rect class="cv-surface cv-tile" x="504" y="88" width="88" height="48"/>
+  <rect class="cv-surface cv-tile" x="504" y="144" width="88" height="48"/>
+  <rect class="cv-tint cv-col-r" x="616" y="52" width="104" height="248"/>
+  <rect class="cv-surface cv-tile" x="624" y="60" width="88" height="48"/>
+  <rect class="cv-blue cv-tile" x="624" y="116" width="88" height="104"/>
+  <rect class="cv-blue cv-col-r" x="736" y="92" width="64" height="208"/>
+  <rect class="cv-teal cv-tile" x="744" y="100" width="48" height="48"/>
+  <rect class="cv-navy" x="816" y="0" width="144" height="300"/>
+  <rect class="cv-tint cv-tile" x="832" y="164" width="112" height="48"/>
+  <rect class="cv-blue cv-tile" x="832" y="220" width="112" height="48"/>
+</svg>
+<h1 class="cv-name">CareerOS</h1>
+<p class="cv-tag">A calm, focused workspace for running your job search.</p>
+</div>
