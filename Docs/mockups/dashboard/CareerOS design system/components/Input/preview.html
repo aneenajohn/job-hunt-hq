@@ -1,0 +1,8 @@
+<!-- @dsCard group="Forms" height=250 subtitle="Text, search, select, textarea; help and error" -->
+<div style="padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--bg-surface)">
+  <label class="field"><span class="field-label">Job title</span><input class="input" value="Senior Product Designer"><span class="field-help">As written in the job posting.</span></label>
+  <label class="field"><span class="field-label">Search</span><span class="input-wrap"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" placeholder="Search jobs, companies, contacts"><span class="kbd">⌘K</span></span></label>
+  <label class="field"><span class="field-label">Stage</span><select class="select"><option>Interviewing</option><option>Applied</option></select></label>
+  <label class="field"><span class="field-label">Job posting URL</span><input class="input is-invalid" value="linkedin.com/jobs/"><span class="field-error"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Enter a complete URL, starting with https://</span></label>
+  <label class="field" style="grid-column:1/-1"><span class="field-label">Notes</span><textarea class="textarea" placeholder="What stood out about this role?"></textarea></label>
+</div>

@@ -1,0 +1,185 @@
+/* CareerOS design system — generated from tokens.json */
+:root, [data-theme="light"] {
+  --navy-950: #0a1428; /* Deepest brand ink. Logo mark, cover ground accents, chart series 1 on light surfaces. */
+  --navy-900: #0f1f3d; /* Brand navy. Headings on marketing-weight moments, the active sidebar indicator, dark tooltip ground (with text-inverse, 16.4:1). */
+  --navy-800: #1a2d55; /* Secondary brand navy. Chart series, avatar fallback ground with text-inverse. */
+  --navy-700: #243b6b; /* Hover state for navy fills. */
+  --blue-700: #1c47b8; /* Primary hover/pressed fill; link and info text on blue-50 / blue-100 (6.6:1+). */
+  --blue-600: #2556d8; /* Core action blue. Primary buttons (text-inverse on it, 6.2:1), links and selected states on bg-surface, bg-page and bg-subtle (5.6:1+). */
+  --blue-500: #3d6cf0; /* Decorative only: chart series, progress fills, icons beside a label. Never body text. */
+  --blue-200: #c7d6fb; /* Selected-row outline, progress track on blue-50, chart series 3. */
+  --blue-100: #e3ebfd; /* Selected nav item and selected chip ground; text in blue-700. */
+  --blue-50: #f1f5fe; /* Info banner and AI-suggestion ground; text in blue-700 or text-primary. */
+  --sand-50: #faf7f2; /* Warm inset panel inside white cards (journey notes, tips). */
+  --sand-100: #f4eee4; /* Hero banner and Small wins ground. text-primary, text-secondary, text-muted and blue-700 all read on it (4.7:1+). */
+  --sand-200: #ebe2d3; /* Borders and chip outlines on sand-100; illustration backdrops. */
+  --peach-100: #fde7da; /* Icon and monogram tiles; icon or letter in peach-700. */
+  --peach-300: #f4b393; /* Illustration only: sticky notes, calendar headers. */
+  --peach-500: #e58e6a; /* Illustration only: plant pot, flags, small accents. */
+  --peach-700: #9a4a22; /* Icons and letters on peach-100 (5.2:1). */
+  --leaf-500: #3f8f6b; /* Illustration only: plant leaves. */
+  --leaf-300: #7cbf98; /* Illustration only: light leaves, done cards in drawings. */
+  --bg-page: #f6f7f9; /* App canvas behind cards and kanban columns. */
+  --bg-surface: #ffffff; /* Cards, tables, inputs, modals, the top bar. */
+  --bg-subtle: #f2f4f7; /* Table header, kanban column ground, secondary button, read-only fields. */
+  --bg-hover: #edf0f4; /* Hover on rows, nav items and ghost buttons. */
+  --bg-sidebar: #fafbfc; /* Sidebar ground, one step off bg-page so the nav reads as chrome. */
+  --border-subtle: #ebeef2; /* Dividers inside cards and between table rows. */
+  --border: #dfe3ea; /* Card, table and panel outlines. Decorative, not a control boundary. */
+  --border-control: #8792a6; /* Input, select, checkbox and secondary-button outlines: 3.1:1 on bg-surface, the floor for control boundaries. */
+  --text-primary: #0e1a30; /* Headings and body copy on bg-surface, bg-page, bg-subtle and bg-hover (15:1+). */
+  --text-secondary: #3f4a60; /* Supporting copy, table cells, labels on every neutral ground (8:1+). */
+  --text-muted: #5f6a80; /* Metadata, timestamps, helper text, placeholders on bg-surface, bg-page and bg-subtle (4.9:1+). The lightest text allowed. */
+  --text-disabled: #9aa3b4; /* Disabled control labels only (exempt from contrast). Never for information. */
+  --text-inverse: #ffffff; /* Text and icons on blue-600, blue-700, navy-700 to navy-950. */
+  --primary: var(--blue-600); /* The one primary action per view: buttons, active tabs, checked controls. */
+  --primary-hover: var(--blue-700); /* Hover and pressed state of primary. */
+  --on-primary: var(--text-inverse); /* Label on primary and primary-hover fills. */
+  --focus-ring: var(--blue-600); /* 2px solid focus outline with 2px offset on every focusable element; 5.6:1+ on every neutral ground. */
+  --success-fg: #12724a; /* Success text and icons on success-bg and bg-surface (5.3:1+). Offer stage. */
+  --success-bg: #e6f5ee; /* Success badge and banner ground. */
+  --warning-fg: #8f5200; /* Warning text and icons on warning-bg and bg-surface (5.6:1+). Interviewing stage, follow-ups due. */
+  --warning-bg: #fdf2df; /* Warning badge and banner ground. */
+  --danger-fg: #b4302a; /* Errors, destructive actions, Rejected stage; on danger-bg and bg-surface (5.4:1+). */
+  --danger-bg: #fcebea; /* Error badge, banner and invalid-field help ground. */
+  --teal-fg: #0e6f78; /* Referral stage text and icons on teal-bg (5.2:1). */
+  --teal-bg: #e4f4f5; /* Referral badge ground. */
+  --violet-fg: #5a3fb8; /* AI features only (tailoring, fit analysis): label text on violet-bg (6.3:1). Used sparingly, never as a gradient. */
+  --violet-bg: #efebfb; /* AI badge and AI-suggestion chip ground. */
+  --neutral-fg: #4a5568; /* Saved / Draft / Archived badge text on neutral-bg (6.6:1). */
+  --neutral-bg: #edf0f4; /* Neutral badge ground. */
+  --shadow-xs: 0 1px 2px rgba(14, 26, 48, 0.05); /* Cards and inputs at rest. */
+  --shadow-sm: 0 1px 3px rgba(14, 26, 48, 0.08), 0 1px 2px rgba(14, 26, 48, 0.04); /* Kanban cards on hover; sticky header once scrolled. */
+  --shadow-md: 0 6px 16px rgba(14, 26, 48, 0.10), 0 2px 4px rgba(14, 26, 48, 0.05); /* Dropdowns, popovers, a kanban card being dragged. */
+  --shadow-lg: 0 16px 40px rgba(14, 26, 48, 0.16), 0 4px 10px rgba(14, 26, 48, 0.06); /* Modals, side sheets, command palette. */
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap inside badges; tight stacks. */
+  --space-2: 8px; /* Icon-to-label in buttons; gap between chips; kanban card internal rows. */
+  --space-3: 12px; /* Input horizontal padding; table cell padding; kanban card padding. */
+  --space-4: 16px; /* Card padding on dense cards; gap between kanban cards and columns. */
+  --space-5: 20px; /* Standard card padding. */
+  --space-6: 24px; /* Gap between dashboard cards; page gutters on tablet. */
+  --space-8: 32px; /* Page gutters on desktop; between page header and content. */
+  --space-12: 48px; /* Empty-state vertical padding; section breaks. */
+  --radius-sm: 4px; /* Badges, checkboxes, keyboard hints. */
+  --radius-md: 6px; /* Buttons, inputs, nav items, menu items. */
+  --radius-lg: 10px; /* Cards, kanban cards, popovers, tables. */
+  --radius-xl: 14px; /* Modals and side sheets. */
+  --radius-full: 999px; /* Avatars, status dots, toggle switches, progress bars. */
+  --sidebar-width: 240px; /* Expanded sidebar at 1024px and wider. */
+  --sidebar-collapsed: 60px; /* Icon-only sidebar from 768px to 1023px. */
+  --topbar-height: 56px; /* Page header / top bar height. */
+  --control-sm: 28px; /* Small buttons and inputs in tables and toolbars. */
+  --control-md: 34px; /* Default button and input height. */
+  --control-lg: 40px; /* Large buttons, primary form submits, mobile controls. */
+  --content-max: 1280px; /* Max content width on wide screens; kanban ignores it and scrolls horizontally. */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --text-greeting: 400 44px/48px var(--font-serif); /* The dashboard hero greeting and first-run welcome only. */
+  --text-quote: italic 400 26px/32px var(--font-serif); /* Quote card and pull-quotes from people in your network. */
+  --text-display: 600 30px/38px var(--font-sans); /* Dashboard greeting and empty-state hero only. One per screen. */
+  --text-heading-1: 600 22px/30px var(--font-sans); /* Page title in the page header. */
+  --text-heading-2: 600 17px/24px var(--font-sans); /* Card and section titles. */
+  --text-heading-3: 600 14px/20px var(--font-sans); /* Kanban card titles, list item titles, modal subsections. */
+  --text-body: 400 14px/20px var(--font-sans); /* Default UI and reading text. */
+  --text-body-strong: 500 14px/20px var(--font-sans); /* Emphasis inside body, button labels, nav items. */
+  --text-body-sm: 400 13px/18px var(--font-sans); /* Table cells, card metadata, helper text. */
+  --text-caption: 500 12px/16px var(--font-sans); /* Badges, timestamps, chart axes. */
+  --text-overline: 600 11px/16px var(--font-sans); /* Sidebar group labels and table column headers, uppercase. */
+  --text-metric: 600 28px/34px var(--font-sans); /* Stat-card values. Tabular figures. */
+  --text-mono: 400 12px/18px var(--font-mono); /* Keyboard shortcuts, IDs, salary ranges in tables. */
+}
+.greeting {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.quote {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading-1 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.heading-2 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.heading-3 {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.overline {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.metric {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

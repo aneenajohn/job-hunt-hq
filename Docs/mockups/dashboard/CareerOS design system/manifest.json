@@ -1,0 +1,68 @@
+{
+  "manifestVersion": 3,
+  "name": "CareerOS design system",
+  "namespace": "CareerOS",
+  "files": [
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/EmptyState/README.md",
+    "components/HumanTouch/README.md",
+    "components/Input/README.md",
+    "components/Sidebar/README.md",
+    "components/Skeleton/README.md",
+    "components/Table/README.md",
+    "components/bundle.css",
+    "responsive.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Badge",
+      "group": "Data display",
+      "summary": "Badges label status and metadata in 12px text on a tinted ground; every badge carries a word, never colour alone."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Buttons trigger actions; use exactly one btn-primary per view, for the action that moves the job search forward."
+    },
+    {
+      "name": "Card",
+      "group": "Layout",
+      "summary": "Cards group related content on bg-page: white bg-surface, a 1px border, radius-lg and shadow-xs."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "An empty state tells people what belongs here, why it matters, and the one action that fills it."
+    },
+    {
+      "name": "HumanTouch",
+      "group": "Content",
+      "summary": "The warm layer that keeps CareerOS from feeling like a spreadsheet."
+    },
+    {
+      "name": "Input",
+      "group": "Forms",
+      "summary": "Text inputs, search, selects and textareas share one 34px control with a border-control outline (3.1:1) and a 2px focus-ring on focus."
+    },
+    {
+      "name": "Sidebar",
+      "group": "Navigation",
+      "summary": "The sidebar is the app's only primary navigation: brand, the four job-search workspaces, the \"Career kit\" group, and the account at the bottom."
+    },
+    {
+      "name": "Skeleton",
+      "group": "Feedback",
+      "summary": "Skeletons hold the shape of content while it loads, so the page doesn't jump when data arrives."
+    },
+    {
+      "name": "Table",
+      "group": "Data display",
+      "summary": "Tables list many records of one kind (contacts, referrals, questions) with sortable columns and full-row hover."
+    }
+  ],
+  "assetGroups": []
+}
