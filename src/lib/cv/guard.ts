@@ -25,6 +25,19 @@ export function checkRewrite(source: string, rewritten: string, repo: CareerRepo
     if (!sourceSkills.has(s)) reasons.push(`Adds "${s}", which the source bullet doesn't mention`);
   }
 
+  // Repository skills the dictionary doesn't know (e.g. "Snowflake") are checked by name.
+  const reported = new Set(reasons);
+  for (const skill of repo.skills) {
+    const name = skill.name.trim();
+    if (!name || extractSkills(name).length) continue; // dictionary skills were checked above
+    const word = new RegExp(`(^|[^a-z0-9])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`, "i");
+    const reason = `Adds "${name}", which the source bullet doesn't mention`;
+    if (word.test(rewritten) && !word.test(source) && !reported.has(reason)) {
+      reasons.push(reason);
+      reported.add(reason);
+    }
+  }
+
   const lowerSource = source.toLowerCase();
   const lowerOut = rewritten.toLowerCase();
   for (const role of repo.roles) {

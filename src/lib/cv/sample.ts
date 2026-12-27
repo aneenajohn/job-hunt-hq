@@ -126,3 +126,26 @@ export const seedCvState: CvState = {
   presets: defaultPresets,
   versions: [],
 };
+
+/** Fictional job description used by the demo data and the CLI's example command. */
+export const sampleJobDescription = `Senior Frontend Engineer
+
+What you'll do
+- Own customer-facing features in React.js and TypeScript
+- Improve web performance and accessibility across the product
+- Mentor junior engineers and review code
+
+Requirements
+- 5+ years building web apps with JavaScript and React.js
+- Strong TypeScript
+- Experience with GraphQL APIs
+- Unit testing with Jest or React Testing Library
+- CI/CD pipelines
+
+Nice to have
+- Next.js
+- Kubernetes
+- Design systems in Storybook
+
+About us
+Northwind Labs builds logistics software for small businesses across India.`;

@@ -12,6 +12,7 @@ npm run dev      # http://localhost:3000
 npm test         # tracker rules and CV pipeline tests (Vitest)
 npm run lint
 npm run build
+npm run build:skill   # rebuild the agent skill's bundled CLI after changing src/lib/cv or src/cli
 ```
 
 Requires Node.js 22.12 or later.
@@ -45,7 +46,21 @@ Career repository → AI instructions → job description → tailored resume. T
 - Skills come only from the repository's skills list. Employers, titles and dates are copied straight from the repository.
 - Tone and dos/don'ts are saved with each preset for a future AI rewriter: implement the `Rewriter` interface and pass it to `tailorResume()`. Its output still goes through the guard.
 
-Skill detection uses a dictionary of software and IT skills with common spellings (`src/lib/cv/skills-dictionary.ts`). Add entries there when a skill isn't recognised.
+Skill detection uses a dictionary of software and IT skills with common spellings (`src/lib/cv/skills-dictionary.ts`). Add entries there when a skill isn't recognised. The guard also checks the names in your own skills list, so a skill the dictionary doesn't know (for example "Snowflake") still can't be slipped into a bullet.
+
+## Agent skill: honest-cv-tailor
+
+[`skills/honest-cv-tailor/`](skills/honest-cv-tailor/) packages the CV pipeline as a skill for AI coding agents such as Claude Code. It is self-contained: `SKILL.md` tells the agent how to run the workflow, and `scripts/cv-tailor.mjs` is the whole pipeline bundled into one Node file, with no install step and no network access.
+
+```bash
+node skills/honest-cv-tailor/scripts/cv-tailor.mjs example demo
+node skills/honest-cv-tailor/scripts/cv-tailor.mjs fit demo/career.json demo/jd.txt
+node skills/honest-cv-tailor/scripts/cv-tailor.mjs tailor demo/career.json demo/jd.txt --out demo/out
+```
+
+The agent proposes rewrites as `{"bullet-id": "new text"}`. The CLI runs them through the same guard as the web app, and the agent only keeps the ones that pass and that you approve. The CLI source is `src/cli/cv-tailor.ts`. The bundle is generated, so run `npm run build:skill` after changing it or anything in `src/lib/cv`, and commit the result.
+
+To try it in Claude Code, copy the folder to `~/.claude/skills/honest-cv-tailor/` (or `.claude/skills/` in a project).
 
 ## Project structure
 
@@ -56,13 +71,16 @@ src/
   lib/
     domain/               Tracker types and pure business rules, no I/O
     cv/                   CV pipeline, pure functions: JD parser, matcher and tailor, guard,
-                          rewriter, resume import, DOCX export, sample data
+                          rewriter, resume import, validation, DOCX and Markdown export, sample data
     data/
       data-source.ts      DataSource interface for the trackers
       cv-data-source.ts   CvDataSource interface for the repository, presets and versions
       data-provider.tsx   React contexts that expose state and actions
       cv-provider.tsx
       mock/               localStorage implementations and seed data
+  cli/                    cv-tailor command-line front end, bundled into the agent skill
+skills/honest-cv-tailor/  The agent skill: SKILL.md, references, bundled CLI (generated)
+scripts/build-skill.mjs   Bundles src/cli/cv-tailor.ts with Rolldown
 ```
 
 ### Swapping in the backend later

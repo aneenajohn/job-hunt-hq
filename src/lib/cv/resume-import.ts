@@ -3,8 +3,8 @@
 // because these heuristics will sometimes guess wrong.
 
 import { parseYearMonth } from "./dates";
-import { canonicalSkill } from "./skills-dictionary";
-import type { Certification, Education, Profile, Project, Role, Skill } from "./types";
+import { canonicalSkill, sameSkill } from "./skills-dictionary";
+import type { CareerRepository, Certification, Education, Profile, Project, Role, Skill } from "./types";
 
 export type ImportCandidate =
   | { id: string; kind: "profile"; data: Profile }
@@ -186,4 +186,21 @@ export function parseResumeText(text: string, newId: () => string): ImportCandid
     seen.add(key);
     return true;
   });
+}
+
+/** Adds approved items to the repository. Skills already present are skipped. */
+export function mergeCandidates(repo: CareerRepository, items: ImportCandidate[]): CareerRepository {
+  const next = structuredClone(repo);
+  for (const c of items) {
+    if (c.kind === "profile") {
+      const filled = Object.fromEntries(Object.entries(c.data).filter(([, v]) => (Array.isArray(v) ? v.length : v)));
+      next.profile = { ...next.profile, ...filled };
+    }
+    if (c.kind === "role") next.roles.push(c.data);
+    if (c.kind === "project") next.projects.push(c.data);
+    if (c.kind === "skill" && !next.skills.some((s) => sameSkill(s.name, c.data.name))) next.skills.push(c.data);
+    if (c.kind === "education") next.education.push(c.data);
+    if (c.kind === "certification") next.certifications.push(c.data);
+  }
+  return next;
 }

@@ -4,9 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { Field, Loading, buttonClass, cardClass, inputClass, secondaryButtonClass } from "@/components/ui";
 import { formatRange } from "@/lib/cv/dates";
-import { parseResumeText, type ImportCandidate } from "@/lib/cv/resume-import";
-import { sameSkill } from "@/lib/cv/skills-dictionary";
-import type { CareerRepository, Role } from "@/lib/cv/types";
+import { mergeCandidates as merge, parseResumeText, type ImportCandidate } from "@/lib/cv/resume-import";
+import type { Role } from "@/lib/cv/types";
 import { useCv } from "@/lib/data/cv-provider";
 
 type Decision = "approved" | "rejected";
@@ -35,23 +34,6 @@ function summary(c: ImportCandidate): string {
     case "role":
       return `${c.data.title}, ${c.data.employer}`;
   }
-}
-
-/** Adds approved items to the repository. Skills already present are skipped. */
-function merge(repo: CareerRepository, items: ImportCandidate[]): CareerRepository {
-  const next = structuredClone(repo);
-  for (const c of items) {
-    if (c.kind === "profile") {
-      const filled = Object.fromEntries(Object.entries(c.data).filter(([, v]) => (Array.isArray(v) ? v.length : v)));
-      next.profile = { ...next.profile, ...filled };
-    }
-    if (c.kind === "role") next.roles.push(c.data);
-    if (c.kind === "project") next.projects.push(c.data);
-    if (c.kind === "skill" && !next.skills.some((s) => sameSkill(s.name, c.data.name))) next.skills.push(c.data);
-    if (c.kind === "education") next.education.push(c.data);
-    if (c.kind === "certification") next.certifications.push(c.data);
-  }
-  return next;
 }
 
 export default function ImportPage() {

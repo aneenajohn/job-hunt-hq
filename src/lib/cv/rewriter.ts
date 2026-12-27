@@ -12,6 +12,8 @@ export interface RewriteContext {
   /** Canonical skill -> spelling used in the JD. */
   terms: Record<string, string>;
   preset: InstructionPreset;
+  /** Repository id of the bullet being rewritten. */
+  sourceId?: string;
 }
 
 export interface RewriteResult {
@@ -58,3 +60,19 @@ export const vocabularyRewriter: Rewriter = {
     return { text: out, changes };
   },
 };
+
+/**
+ * Uses rewrites proposed ahead of time (for example by an AI agent), keyed by
+ * bullet id. Bullets without a proposal fall back to `fallback`. The tailoring
+ * pipeline still runs every result through the guard.
+ */
+export function proposedRewriter(proposals: Record<string, string>, fallback: Rewriter = vocabularyRewriter): Rewriter {
+  return {
+    name: "Proposed rewrites",
+    async rewrite(text, ctx) {
+      const proposal = ctx.sourceId ? proposals[ctx.sourceId]?.trim() : undefined;
+      if (proposal && proposal !== text) return { text: proposal, changes: ["Reworded (proposed rewrite)"] };
+      return fallback.rewrite(text, ctx);
+    },
+  };
+}

@@ -211,7 +211,7 @@ export async function tailorResume(
 
   async function render(c: Candidate): Promise<TailoredBullet> {
     const source = c.bullet.text;
-    const result = await rewriter.rewrite(source, ctx);
+    const result = await rewriter.rewrite(source, { ...ctx, sourceId: c.bullet.id });
     let text = source;
     let changes: string[] = [];
     if (result.text !== source) {
